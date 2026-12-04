@@ -1,23 +1,23 @@
 # PatchGuard – Front-end Web Interface
 
-Front-end for the PatchGuard smart contract (`contracts/PatchRegistry.sol`).
+Front-end for the PatchGuard smart contract (`src/FirmwareRegistry.sol`).
 Written by **Chandan Sarker**.
 
 ## What it does
 | Tab | Who | What |
 |---|---|---|
 | 1. Connect | Everyone | Connect to a local Anvil node or MetaMask, enter the contract address, choose an account. Shows the account's role (admin / vendor / public). |
-| 2. Verify a file | Anyone | Drag and drop a firmware file. It is hashed with **SHA-256 in the browser** (Web Crypto API). The hash is checked with `verifyBinaryHash()`. Result: **AUTHENTIC**, **REVOKED**, **UNTRUSTED VENDOR** or **NOT FOUND** (tampered / unofficial). |
-| 3. Publish a patch | Authorized vendor | Hashes the firmware and the SBOM file, then calls `registerPatch()`. Shows the release ID from the `PatchRegistered` event. |
-| 4. Revoke a patch | Publishing vendor | Lists the vendor's own releases (from events) and calls `revokePatch()`. |
-| 5. Admin: vendors | Registry admin | `authorizeVendor()` / `revokeVendor()`. |
+| 2. Verify a file | Anyone | Choose the vendor, drop a firmware file. It is hashed with **SHA-256 in the browser** (Web Crypto API). With product + version it calls `verifyFirmware()`, otherwise `verifyByHash()`. Result: **AUTHENTIC**, **HASH MISMATCH**, **REVOKED**, **VENDOR SUSPENDED** or **NOT FOUND**. |
+| 3. Publish a release | Registered vendor | Hashes the firmware and the SBOM file, then calls `publishRelease()`. Shows the release key from the `ReleasePublished` event. |
+| 4. Revoke a release | Publishing vendor | Lists the vendor's own releases (from events) and calls `revokeRelease()` with a reason. |
+| 5. Admin: vendors | Registry owner | `registerVendor()`, and Suspend / Reinstate buttons (`suspendVendor()` / `reinstateVendor()`). |
 | 6. History | Anyone | Shows all on-chain events in order. |
 
-Errors from the contract's `require()` checks (for example *"Caller is not an authorized software vendor"*) are shown on the page.
+The contract's custom errors are decoded and shown in plain English (for example *"This account is not a registered vendor."*).
 
 ## How to run
 1. Start a local blockchain: `anvil`
-2. Deploy `PatchRegistry.sol` and copy the contract address.
+2. Deploy `FirmwareRegistry.sol` (constructor argument: the owner address) and copy the contract address.
 3. In this folder, run: `python -m http.server 8000`
 4. Open http://localhost:8000, choose **Local Anvil node**, paste the contract address and click **Connect**.
 

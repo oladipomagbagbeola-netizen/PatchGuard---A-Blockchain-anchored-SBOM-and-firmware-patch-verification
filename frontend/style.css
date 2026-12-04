@@ -39,3 +39,8 @@ th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #334155; v
 th { color: #7dd3fc; }
 footer { text-align: center; color: #64748b; font-size: 12px; padding: 10px 0 24px; }
 @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } header, nav, main { padding-left: 16px; padding-right: 16px; } }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 16px; }
+h3 { color: #7dd3fc; font-size: 16px; margin: 22px 0 4px; }
+button.small { padding: 5px 10px; margin: 0; font-size: 12px; }
+code { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; }
+@media (max-width: 700px) { .grid3 { grid-template-columns: 1fr; } }

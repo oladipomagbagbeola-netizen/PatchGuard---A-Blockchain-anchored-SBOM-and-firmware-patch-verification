@@ -12,7 +12,7 @@
 <header>
   <div>
     <h1>PatchGuard</h1>
-    <p>Blockchain-anchored firmware &amp; SBOM verification</p>
+    <p>Blockchain-anchored firmware &amp; SBOM verification · FirmwareRegistry</p>
   </div>
   <div id="connBadge" class="badge off">Not connected</div>
 </header>
@@ -20,8 +20,8 @@
 <nav>
   <button class="tab active" data-tab="connect">1. Connect</button>
   <button class="tab" data-tab="verify">2. Verify a file</button>
-  <button class="tab" data-tab="publish">3. Publish a patch</button>
-  <button class="tab" data-tab="revoke">4. Revoke a patch</button>
+  <button class="tab" data-tab="publish">3. Publish a release</button>
+  <button class="tab" data-tab="revoke">4. Revoke a release</button>
   <button class="tab" data-tab="admin">5. Admin: vendors</button>
   <button class="tab" data-tab="history">6. History</button>
 </nav>
@@ -39,7 +39,7 @@
       <label>RPC URL</label>
       <input id="rpcUrl" value="http://127.0.0.1:8545">
     </div>
-    <label>PatchRegistry contract address</label>
+    <label>FirmwareRegistry contract address</label>
     <input id="contractAddress" placeholder="0x... (from the deploy step)">
     <button id="connectBtn">Connect</button>
     <div id="accountBox" class="hidden">
@@ -52,8 +52,14 @@
 
   <!-- 2. VERIFY -->
   <section id="verify" class="panel">
-    <h2>Verify a firmware / software file (anyone)</h2>
-    <p class="muted">The file is hashed with SHA-256 inside your browser. Only the hash is sent to the blockchain – the file never leaves your computer.</p>
+    <h2>Verify a firmware file before installing it (anyone)</h2>
+    <p class="muted">The file is hashed with SHA-256 inside your browser. Only the hash is checked on the blockchain – the file never leaves your computer. Checking is a free, read-only call.</p>
+    <div class="grid3">
+      <div><label>Vendor</label><select id="vVendor"><option value="">– connect first –</option></select></div>
+      <div><label>Product (optional)</label><input id="vProduct" placeholder="e.g. EdgeRouter"></div>
+      <div><label>Version (optional)</label><input id="vVersion" placeholder="e.g. v1.0.0"></div>
+    </div>
+    <p class="muted">Fill product and version to check against that exact release. Leave them empty to look the file up by its hash only.</p>
     <div class="drop" id="verifyDrop">Drag &amp; drop a file here, or <label class="link">choose a file<input type="file" id="verifyFile" hidden></label></div>
     <div class="hash" id="verifyHash">SHA-256: waiting for a file…</div>
     <button id="verifyBtn">Verify on blockchain</button>
@@ -62,14 +68,16 @@
 
   <!-- 3. PUBLISH -->
   <section id="publish" class="panel">
-    <h2>Publish an official patch (authorized vendor)</h2>
+    <h2>Publish an official release (registered vendor)</h2>
     <div class="grid2">
       <div><label>Product name</label><input id="productName" placeholder="e.g. EdgeRouter"></div>
-      <div><label>Version tag</label><input id="versionTag" placeholder="e.g. v1.0.0"></div>
+      <div><label>Version</label><input id="versionTag" placeholder="e.g. v1.0.0"></div>
     </div>
+    <label>Download URI (optional)</label>
+    <input id="uri" placeholder="e.g. ipfs://… or https://…">
     <label>Firmware / software binary</label>
     <input type="file" id="binFile">
-    <div class="hash" id="binHash">Binary SHA-256: waiting…</div>
+    <div class="hash" id="binHash">Firmware SHA-256: waiting…</div>
     <label>SBOM manifest (JSON / SPDX / CycloneDX)</label>
     <input type="file" id="sbomFile">
     <div class="hash" id="sbomHash">SBOM SHA-256: waiting…</div>
@@ -79,25 +87,29 @@
 
   <!-- 4. REVOKE -->
   <section id="revoke" class="panel">
-    <h2>Revoke a patch (publishing vendor only)</h2>
+    <h2>Revoke a release (the vendor that published it)</h2>
     <p class="muted">Blockchain records cannot be deleted. Revoking marks the release as unsafe, and every verifier sees the warning.</p>
     <label>Choose one of your releases</label>
     <select id="myReleases"><option value="">– connect and load –</option></select>
+    <label>Reason</label>
+    <input id="revokeReason" placeholder="e.g. CVE found in openssl 3.0.13">
     <button id="loadMine" class="secondary">Refresh my releases</button>
-    <button id="revokeBtn" class="danger">Revoke selected patch</button>
+    <button id="revokeBtn" class="danger">Revoke selected release</button>
     <div id="revokeMsg" class="msg"></div>
   </section>
 
   <!-- 5. ADMIN -->
   <section id="admin" class="panel">
-    <h2>Manage vendors (registry admin only)</h2>
+    <h2>Manage vendors (registry owner only)</h2>
+    <p class="muted">Registry owner: <code id="ownerAddr">–</code></p>
     <div class="grid2">
-      <div><label>Vendor wallet address</label><input id="vendorAddr" placeholder="0x..."></div>
+      <div><label>Vendor signing address</label><input id="vendorAddr" placeholder="0x..."></div>
       <div><label>Vendor name</label><input id="vendorName" placeholder="e.g. Acme Firmware Corp"></div>
     </div>
-    <button id="authBtn">Authorize vendor</button>
-    <button id="unauthBtn" class="danger">Remove vendor</button>
+    <button id="regBtn">Register vendor</button>
     <div id="adminMsg" class="msg"></div>
+    <h3>Vendors</h3>
+    <table id="vendorTable"><thead><tr><th>ID</th><th>Name</th><th>Signer</th><th>Status</th><th>Action</th></tr></thead><tbody></tbody></table>
   </section>
 
   <!-- 6. HISTORY -->
