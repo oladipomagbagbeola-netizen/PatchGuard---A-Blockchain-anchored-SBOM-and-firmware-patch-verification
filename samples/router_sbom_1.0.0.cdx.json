@@ -1,0 +1,80 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "firmware",
+      "name": "acme-router",
+      "version": "1.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "busybox",
+      "version": "1.36.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c64b22d32649ad6fac5fea9db12c557c366f5d0e79610832b7582513b7d1a43f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.13",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cb99ebf4dd8b669413221a0becaedd8c5bffbc7a3947630efe072d2d7817d27d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "linux-kernel",
+      "version": "5.15.148",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e8fec0a0f5b6e9a07293099ddec7e3aaa7e2c0a8f3b6c1d512daec083fb4fe72"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "zlib",
+      "version": "1.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "45937ed92978d62e24c2957f45841da9a9b7203b0eac4d437fae9bc4806688a9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mbedtls",
+      "version": "3.5.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "206bef7ceb51d779e214ebe185cc6f93592f7d93e3e58a3b9119cfff8fba17d9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "log4j-core",
+      "version": "2.14.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "113eb3af6e0f2b20e87bc1044e5ef84c79c4a89d48c2581682f0db3f51ff0223"
+        }
+      ]
+    }
+  ]
+}
