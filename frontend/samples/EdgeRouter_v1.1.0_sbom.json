@@ -1,0 +1,18 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "name": "EdgeRouter-v1.1.0",
+  "packages": [
+    {
+      "name": "openssl",
+      "versionInfo": "3.0.14"
+    },
+    {
+      "name": "busybox",
+      "versionInfo": "1.36.1"
+    },
+    {
+      "name": "linux-kernel",
+      "versionInfo": "6.1.80"
+    }
+  ]
+}

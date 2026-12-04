@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatchGuard – Firmware &amp; SBOM Verification</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- ethers.js v6: talks to the blockchain from the browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>PatchGuard</h1>
+    <p>Blockchain-anchored firmware &amp; SBOM verification</p>
+  </div>
+  <div id="connBadge" class="badge off">Not connected</div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="connect">1. Connect</button>
+  <button class="tab" data-tab="verify">2. Verify a file</button>
+  <button class="tab" data-tab="publish">3. Publish a patch</button>
+  <button class="tab" data-tab="revoke">4. Revoke a patch</button>
+  <button class="tab" data-tab="admin">5. Admin: vendors</button>
+  <button class="tab" data-tab="history">6. History</button>
+</nav>
+
+<main>
+  <!-- 1. CONNECT -->
+  <section id="connect" class="panel active">
+    <h2>Connect to the blockchain</h2>
+    <label>Connection type</label>
+    <select id="mode">
+      <option value="local">Local Anvil node (for testing)</option>
+      <option value="metamask">MetaMask wallet</option>
+    </select>
+    <div id="localBox">
+      <label>RPC URL</label>
+      <input id="rpcUrl" value="http://127.0.0.1:8545">
+    </div>
+    <label>PatchRegistry contract address</label>
+    <input id="contractAddress" placeholder="0x... (from the deploy step)">
+    <button id="connectBtn">Connect</button>
+    <div id="accountBox" class="hidden">
+      <label>Act as account</label>
+      <select id="account"></select>
+      <p class="muted">Account role: <b id="role">-</b></p>
+    </div>
+    <div id="connectMsg" class="msg"></div>
+  </section>
+
+  <!-- 2. VERIFY -->
+  <section id="verify" class="panel">
+    <h2>Verify a firmware / software file (anyone)</h2>
+    <p class="muted">The file is hashed with SHA-256 inside your browser. Only the hash is sent to the blockchain – the file never leaves your computer.</p>
+    <div class="drop" id="verifyDrop">Drag &amp; drop a file here, or <label class="link">choose a file<input type="file" id="verifyFile" hidden></label></div>
+    <div class="hash" id="verifyHash">SHA-256: waiting for a file…</div>
+    <button id="verifyBtn">Verify on blockchain</button>
+    <div id="verifyResult"></div>
+  </section>
+
+  <!-- 3. PUBLISH -->
+  <section id="publish" class="panel">
+    <h2>Publish an official patch (authorized vendor)</h2>
+    <div class="grid2">
+      <div><label>Product name</label><input id="productName" placeholder="e.g. EdgeRouter"></div>
+      <div><label>Version tag</label><input id="versionTag" placeholder="e.g. v1.0.0"></div>
+    </div>
+    <label>Firmware / software binary</label>
+    <input type="file" id="binFile">
+    <div class="hash" id="binHash">Binary SHA-256: waiting…</div>
+    <label>SBOM manifest (JSON / SPDX / CycloneDX)</label>
+    <input type="file" id="sbomFile">
+    <div class="hash" id="sbomHash">SBOM SHA-256: waiting…</div>
+    <button id="publishBtn">Sign &amp; publish to blockchain</button>
+    <div id="publishMsg" class="msg"></div>
+  </section>
+
+  <!-- 4. REVOKE -->
+  <section id="revoke" class="panel">
+    <h2>Revoke a patch (publishing vendor only)</h2>
+    <p class="muted">Blockchain records cannot be deleted. Revoking marks the release as unsafe, and every verifier sees the warning.</p>
+    <label>Choose one of your releases</label>
+    <select id="myReleases"><option value="">– connect and load –</option></select>
+    <button id="loadMine" class="secondary">Refresh my releases</button>
+    <button id="revokeBtn" class="danger">Revoke selected patch</button>
+    <div id="revokeMsg" class="msg"></div>
+  </section>
+
+  <!-- 5. ADMIN -->
+  <section id="admin" class="panel">
+    <h2>Manage vendors (registry admin only)</h2>
+    <div class="grid2">
+      <div><label>Vendor wallet address</label><input id="vendorAddr" placeholder="0x..."></div>
+      <div><label>Vendor name</label><input id="vendorName" placeholder="e.g. Acme Firmware Corp"></div>
+    </div>
+    <button id="authBtn">Authorize vendor</button>
+    <button id="unauthBtn" class="danger">Remove vendor</button>
+    <div id="adminMsg" class="msg"></div>
+  </section>
+
+  <!-- 6. HISTORY -->
+  <section id="history" class="panel">
+    <h2>On-chain history (events)</h2>
+    <button id="historyBtn" class="secondary">Load history</button>
+    <table id="historyTable"><thead><tr><th>Block</th><th>Event</th><th>Details</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+
+<footer>PatchGuard · Blockchain Final Project · Group 02</footer>
+<script src="app.js"></script>
+</body>
+</html>
